@@ -11,6 +11,7 @@ DOWNSTREAM = '供装车岗按重印风险派单，保留弱分类器权重和漏
 RESOURCE = 'tote-labels'
 SAMPLE_FILE = 'tour-tote-Z17.csv'
 MIN_ROWS = 35
+TAG = r"^[A-Za-z0-9._-]+$"
 
 
 class Observation(BaseModel):
@@ -21,6 +22,15 @@ class Observation(BaseModel):
     scan_ms: float = Field(ge=20, le=2500)
     print_age: float = Field(ge=0, le=700)
     relabel: int = Field(ge=0, le=1)
+
+
+class Measurement(BaseModel):
+    """Latest on-truck reading for one (box, code) pair; no outcome label."""
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
+    contrast: float = Field(ge=0, le=100)
+    wrinkle_pct: float = Field(ge=0, le=100)
+    scan_ms: float = Field(ge=20, le=2500)
+    print_age: float = Field(ge=0, le=700)
 
 
 class Parameters(BaseModel):

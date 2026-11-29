@@ -30,6 +30,11 @@ def workflow():
         "observation": contract.Observation.model_json_schema(),
         "parameters": contract.Parameters.model_json_schema(),
         "handoff_rule": decision.RULE,
+        "loading": {
+            "resource": "/api/trucks",
+            "rules": ["同车一码只认一箱", "已装车的箱照用原码", "待装箱先尽量多留旧签再压总风险",
+                      "更正确认后须重排再装", "回执重试不重复占码"],
+        },
     }
 
 
